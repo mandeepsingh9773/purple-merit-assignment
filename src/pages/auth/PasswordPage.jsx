@@ -11,7 +11,7 @@ export default function PasswordPage() {
   const { pending, logIn } = useAuth()
   const [password, setPassword] = useState('')
   // On success the route guard moves the person on to the right place.
-  const { submit, busy, error, setError } = useSubmit(() => logIn(password))
+  const { submit, busy, error, setError, fieldRef } = useSubmit(() => logIn(password))
 
   return (
     <AuthStepCard
@@ -22,18 +22,20 @@ export default function PasswordPage() {
     >
       <form noValidate onSubmit={submit} className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
-          <PasswordInput
-            aria-label="Password"
-            autoComplete="current-password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(event) => {
-              setPassword(event.target.value)
-              setError('')
-            }}
-            aria-invalid={Boolean(error)}
-            aria-describedby="password-error"
-          />
+          <div ref={fieldRef}>
+            <PasswordInput
+              aria-label="Password"
+              autoComplete="current-password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(event) => {
+                setPassword(event.target.value)
+                setError('')
+              }}
+              aria-invalid={Boolean(error)}
+              aria-describedby="password-error"
+            />
+          </div>
           <FormError id="password-error">{error}</FormError>
           <Link
             to="/auth/reset-password"
@@ -42,7 +44,13 @@ export default function PasswordPage() {
             Forgot password?
           </Link>
         </div>
-        <Button type="submit" size="xl" className="font-semibold" disabled={!password || busy}>
+        <Button
+          type="submit"
+          size="xl"
+          className="font-semibold"
+          disabled={!password}
+          loading={busy}
+        >
           Log In
         </Button>
       </form>

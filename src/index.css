@@ -68,6 +68,44 @@
   --color-disabled-foreground: var(--disabled-foreground);
 
   --shadow-card: 0 4px 12px 0 #00000014;
+
+  --animate-expand: expand 240ms ease-out;
+  --animate-collapse: collapse 260ms ease-in-out both;
+  --animate-slide-away: slide-away 200ms ease-in both;
+  --animate-highlight: highlight 1.6s ease-out;
+
+  /* For list items in a one-row grid. `--list-gap` closes the gap above the item too. */
+  @keyframes expand {
+    from {
+      grid-template-rows: 0fr;
+      margin-top: calc(var(--list-gap, 0px) * -1);
+      opacity: 0;
+    }
+    to {
+      grid-template-rows: 1fr;
+    }
+  }
+  @keyframes collapse {
+    from {
+      grid-template-rows: 1fr;
+    }
+    to {
+      grid-template-rows: 0fr;
+      margin-top: calc(var(--list-gap, 0px) * -1);
+      opacity: 0;
+    }
+  }
+  @keyframes slide-away {
+    to {
+      transform: translateX(48px);
+      opacity: 0;
+    }
+  }
+  @keyframes highlight {
+    from {
+      background-color: color-mix(in srgb, var(--brand) 14%, transparent);
+    }
+  }
 }
 
 @layer base {
@@ -79,5 +117,17 @@
   }
   button:not(:disabled) {
     cursor: pointer;
+  }
+}
+
+/* Nearly instant rather than `none`, so code waiting for `animationend` still runs. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
   }
 }

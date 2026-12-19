@@ -14,7 +14,7 @@ export default function PhonePage() {
   const { pending, submitPhone } = useAuth()
   const navigate = useNavigateWhileMounted()
   const [phone, setPhone] = useState(formatPhone(pending.phone))
-  const { submit, busy, error, setError } = useSubmit(async () => {
+  const { submit, busy, error, setError, fieldRef } = useSubmit(async () => {
     if (!isValidPhone(phone)) throw new Error('Enter a valid mobile number.')
     await submitPhone(phone)
     navigate('/auth/verify')
@@ -30,7 +30,7 @@ export default function PhonePage() {
           switchIcon={envelope}
           switchLabel="Use Email"
         />
-        <div className="flex flex-col gap-2">
+        <div ref={fieldRef} className="flex flex-col gap-2">
           <Input
             id="phone"
             type="tel"
@@ -46,7 +46,13 @@ export default function PhonePage() {
           />
           <FormError id="phone-error">{error}</FormError>
         </div>
-        <Button type="submit" size="xl" className="font-semibold" disabled={!phone.trim() || busy}>
+        <Button
+          type="submit"
+          size="xl"
+          className="font-semibold"
+          disabled={!phone.trim()}
+          loading={busy}
+        >
           Send Code
         </Button>
       </form>

@@ -119,7 +119,8 @@ export default function WebsitePage() {
         <Button
           variant="brand"
           onClick={save}
-          disabled={saving || skipping}
+          disabled={skipping}
+          loading={saving}
           className="h-14 w-full sm:h-16 sm:w-[278px] rounded-lg text-base"
         >
           Continue to Dashboard
@@ -127,7 +128,8 @@ export default function WebsitePage() {
         <Button
           variant="secondary"
           onClick={skip}
-          disabled={saving || skipping}
+          disabled={saving}
+          loading={skipping}
           className="h-14 w-full sm:h-16 sm:w-[217px] rounded-lg text-base"
         >
           Skip for now

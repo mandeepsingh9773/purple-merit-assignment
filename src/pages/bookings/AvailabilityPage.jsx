@@ -95,7 +95,8 @@ export default function AvailabilityPage() {
         <Button
           variant="brand"
           onClick={save}
-          disabled={saving || (isSetUp && !isDirty)}
+          disabled={isSetUp && !isDirty}
+          loading={saving}
           className="h-10 rounded-lg px-[18px] disabled:bg-disabled disabled:text-disabled-foreground"
         >
           {saving ? 'Saving…' : 'Save changes'}

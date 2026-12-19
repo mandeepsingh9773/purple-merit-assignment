@@ -34,7 +34,7 @@ export default function ProfilePage() {
   const lastName = form.lastName.trim()
   const isFilled = Boolean(firstName && lastName && form.username)
 
-  const { submit, busy, error, setError } = useSubmit(async () => {
+  const { submit, busy, error, setError, fieldRef } = useSubmit(async () => {
     if (!avatar) {
       setAvatarError('Please add a profile photo.')
       return
@@ -91,7 +91,7 @@ export default function ProfilePage() {
           onChange={(event) => setField('lastName', event.target.value)}
         />
       </div>
-      <div className="flex flex-col gap-2">
+      <div ref={fieldRef} className="flex flex-col gap-2">
         <Field
           id="username"
           label="Username"
@@ -126,7 +126,8 @@ export default function ProfilePage() {
         type="submit"
         size="xl"
         variant={avatar ? 'brand' : 'default'}
-        disabled={!isFilled || busy}
+        disabled={!isFilled}
+        loading={busy}
         className={avatarError && isFilled ? 'bg-[#8b8a96] hover:bg-[#8b8a96]' : undefined}
       >
         Continue

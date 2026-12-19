@@ -7,7 +7,7 @@ import InitialAvatar from '@/components/app/InitialAvatar'
 
 export default function RequestCard({ request, onView, onAccept, onDecline }) {
   return (
-    <article className="rounded-2xl border bg-card p-4 sm:p-5">
+    <article className="rounded-2xl border bg-card p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-card sm:p-5">
       <div className="flex flex-wrap gap-2">
         <InitialAvatar name={request.name} />
         <div className="min-w-0 flex-1">

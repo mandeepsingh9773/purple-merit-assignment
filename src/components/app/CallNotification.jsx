@@ -6,6 +6,7 @@ import { notDesigned } from '@/lib/notify'
 import { firstName } from '@/lib/schedule'
 import { describeCall } from '@/components/calls/callText'
 import { Button } from '@/components/ui/button'
+import LiveDot from '@/components/app/LiveDot'
 import InitialAvatar from '@/components/app/InitialAvatar'
 
 const REMIND_MS = 5 * 60 * 1000
@@ -39,14 +40,15 @@ export default function CallNotification() {
 
   return (
     <section
+      key={alertId}
       role="status"
-      className="sticky top-[68px] z-20 mx-4 mt-3 sm:mr-6 sm:ml-auto sm:w-[360px] lg:fixed lg:top-6 lg:right-6 lg:z-40 lg:m-0 rounded-2xl border bg-card p-4 shadow-[0_12px_32px_0_#00000026]"
+      className="animate-in duration-300 ease-out fade-in-0 slide-in-from-top-4 lg:slide-in-from-top-0 lg:slide-in-from-right-8 sticky top-[68px] z-20 mx-4 mt-3 sm:mr-6 sm:ml-auto sm:w-[360px] lg:fixed lg:top-6 lg:right-6 lg:z-40 lg:m-0 rounded-2xl border bg-card p-4 shadow-[0_12px_32px_0_#00000026]"
     >
       <div className="flex gap-3">
         <InitialAvatar name={nextCall.name} className="size-10 text-base" />
         <div className="min-w-0 flex-1">
           <p className="flex items-center gap-1.5 text-[11px] leading-[14px] font-semibold tracking-wide text-brand">
-            {isLive && <span className="size-2 rounded-full bg-destructive" />}
+            {isLive && <LiveDot className="text-destructive" />}
             {isLive ? 'LIVE NOW' : `STARTS IN ${startsIn} MIN`}
           </p>
           <h2 className="mt-[3px] text-[15px] leading-5 font-semibold">

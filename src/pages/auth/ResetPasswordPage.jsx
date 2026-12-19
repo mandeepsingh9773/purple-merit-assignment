@@ -21,7 +21,7 @@ export default function ResetPasswordPage() {
       description="We'll send a reset link to the email above."
     >
       <FormError>{error}</FormError>
-      <Button size="xl" className="font-semibold" onClick={submit} disabled={busy}>
+      <Button size="xl" className="font-semibold" onClick={submit} loading={busy}>
         Send Reset Link
       </Button>
     </AuthStepCard>

@@ -5,6 +5,7 @@ import { useBookings } from '@/context/BookingsContext'
 import { firstName, formatPrice } from '@/lib/schedule'
 import { notDesigned, notify } from '@/lib/notify'
 import { Button } from '@/components/ui/button'
+import AnimatedList from '@/components/app/AnimatedList'
 import CallDetailsSheet from '@/components/calls/CallDetailsSheet'
 import DeclineDialog from '@/components/calls/DeclineDialog'
 import NextCallCard from '@/components/calls/NextCallCard'
@@ -93,35 +94,43 @@ export default function CallsPage() {
               count={requests.length}
               note="Requests expire if not answered in 48h, with a full refund."
             />
-            {requests.map((request) => (
-              <RequestCard
-                key={request.id}
-                request={request}
-                onView={() => setViewing(request)}
-                onAccept={() => accept(request)}
-                onDecline={() => startDecline(request)}
-              />
-            ))}
-            {requests.length === 0 && <Empty>You’re all caught up. No requests to answer.</Empty>}
+            <AnimatedList
+              items={requests}
+              empty={<Empty>You’re all caught up. No requests to answer.</Empty>}
+              className="flex flex-col gap-3 [--list-gap:12px]"
+              // Accepted requests slide away; declined ones only collapse.
+              leaveClassName={(request) =>
+                upcoming.some((call) => call.id === request.id) && 'animate-slide-away'
+              }
+              renderItem={(request) => (
+                <RequestCard
+                  request={request}
+                  onView={() => setViewing(request)}
+                  onAccept={() => accept(request)}
+                  onDecline={() => startDecline(request)}
+                />
+              )}
+            />
           </section>
 
           <section className="flex flex-col gap-3">
             <SectionHead title="Upcoming" count={upcoming.length} />
-            {upcoming.length > 0 ? (
-              <ul className="divide-y rounded-2xl border bg-card">
-                {upcoming.map((call) => (
-                  <UpcomingRow
-                    key={call.id}
-                    call={call}
-                    status={callStatus(call)}
-                    onView={() => setViewing(call)}
-                    onCancel={() => cancelCall(call)}
-                  />
-                ))}
-              </ul>
-            ) : (
-              <Empty>No upcoming calls.</Empty>
-            )}
+            <AnimatedList
+              as="ul"
+              itemAs="li"
+              items={upcoming}
+              empty={<Empty>No upcoming calls.</Empty>}
+              className="divide-y overflow-hidden rounded-2xl border bg-card"
+              enterClassName="animate-highlight"
+              renderItem={(call) => (
+                <UpcomingRow
+                  call={call}
+                  status={callStatus(call)}
+                  onView={() => setViewing(call)}
+                  onCancel={() => cancelCall(call)}
+                />
+              )}
+            />
           </section>
         </div>
 

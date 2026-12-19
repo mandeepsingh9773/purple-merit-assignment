@@ -12,7 +12,7 @@ const HINT = 'Use 8+ characters with a mix of letters, numbers & symbols.'
 export default function CreatePasswordPage() {
   const { pending, register } = useAuth()
   const [password, setPassword] = useState('')
-  const { submit, busy, error, setError } = useSubmit(async () => {
+  const { submit, busy, error, setError, fieldRef } = useSubmit(async () => {
     if (!isStrongPassword(password)) throw new Error(HINT)
     await register(password)
   })
@@ -25,7 +25,7 @@ export default function CreatePasswordPage() {
       description="You're creating a new Creators.app account."
     >
       <form noValidate onSubmit={submit} className="flex flex-col gap-6">
-        <div className="flex flex-col gap-3">
+        <div ref={fieldRef} className="flex flex-col gap-3">
           <PasswordInput
             aria-label="New password"
             autoComplete="new-password"
@@ -50,7 +50,8 @@ export default function CreatePasswordPage() {
           type="submit"
           size="xl"
           className="font-semibold"
-          disabled={!password || Boolean(error) || busy}
+          disabled={!password || Boolean(error)}
+          loading={busy}
         >
           Create Account
         </Button>

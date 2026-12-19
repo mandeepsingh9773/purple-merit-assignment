@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import Chip from '@/components/app/Chip'
+import LiveDot from '@/components/app/LiveDot'
 import InitialAvatar from '@/components/app/InitialAvatar'
 
 function CallStatus({ status, onView }) {
@@ -33,7 +34,7 @@ function CallStatus({ status, onView }) {
     <div className={wrapper}>
       {phase === 'live' ? (
         <Chip tone="live" className="h-7 text-xs">
-          <span className="size-1.5 rounded-full bg-current" /> Live
+          <LiveDot className="size-1.5" /> Live
         </Chip>
       ) : (
         <Chip
@@ -60,7 +61,7 @@ function CallStatus({ status, onView }) {
 export default function UpcomingRow({ call, status, onView, onCancel }) {
   const KindIcon = call.kind === 'video' ? Video : Phone
   return (
-    <li className="flex min-h-[87px] flex-wrap items-center gap-3 p-4 sm:flex-nowrap sm:gap-4 sm:px-5">
+    <div className="flex min-h-[87px] flex-wrap items-center gap-3 p-4 sm:flex-nowrap sm:gap-4 sm:px-5">
       <div className="flex size-[54px] shrink-0 flex-col items-center justify-center rounded-xl bg-muted">
         <span className="text-[10px] leading-[13px] font-medium text-muted-foreground uppercase">
           {isToday(call) ? 'Today' : weekday(call.date)}
@@ -94,6 +95,6 @@ export default function UpcomingRow({ call, status, onView, onCancel }) {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-    </li>
+    </div>
   )
 }

@@ -37,7 +37,7 @@ export default function UnsavedChangesDialog({ kind, saving, onDiscard, onSave, 
           </Button>
           <Button
             variant="brand"
-            disabled={saving}
+            loading={saving}
             onClick={onSave}
             className="h-[42px] flex-1 rounded-lg"
           >

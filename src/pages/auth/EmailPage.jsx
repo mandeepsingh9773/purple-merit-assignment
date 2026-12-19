@@ -21,11 +21,21 @@ export default function EmailPage() {
   const { pending, submitEmail, logInWithProvider } = useAuth()
   const navigate = useNavigateWhileMounted()
   const [email, setEmail] = useState(pending.email)
-  const { submit, busy, error, setError } = useSubmit(async () => {
+  const { submit, busy, error, setError, fieldRef } = useSubmit(async () => {
     if (!isValidEmail(email.trim())) throw new Error('Enter a valid email address.')
     const exists = await submitEmail(email)
     navigate(exists ? '/auth/password' : '/auth/create-password')
   })
+  const [provider, setProvider] = useState('')
+
+  async function continueWith(id) {
+    setProvider(id)
+    try {
+      await logInWithProvider(id)
+    } finally {
+      setProvider('')
+    }
+  }
 
   return (
     <AuthCard>
@@ -37,7 +47,7 @@ export default function EmailPage() {
           switchIcon={deviceMobile}
           switchLabel="Use Mobile Number"
         />
-        <div className="flex flex-col gap-2">
+        <div ref={fieldRef} className="flex flex-col gap-2">
           <Input
             id="email"
             type="email"
@@ -53,7 +63,13 @@ export default function EmailPage() {
           />
           <FormError id="email-error">{error}</FormError>
         </div>
-        <Button type="submit" size="xl" className="font-semibold" disabled={!email.trim() || busy}>
+        <Button
+          type="submit"
+          size="xl"
+          className="font-semibold"
+          disabled={!email.trim()}
+          loading={busy}
+        >
           Continue with Email
         </Button>
       </form>
@@ -62,10 +78,12 @@ export default function EmailPage() {
           <Button
             key={id}
             variant="secondary"
-            onClick={() => logInWithProvider(id)}
+            loading={provider === id}
+            disabled={Boolean(provider) && provider !== id}
+            onClick={() => continueWith(id)}
             className="h-[42px] gap-2.5 rounded-xl text-base font-semibold"
           >
-            <img src={icon} alt="" />
+            {provider !== id && <img src={icon} alt="" />}
             {label}
           </Button>
         ))}

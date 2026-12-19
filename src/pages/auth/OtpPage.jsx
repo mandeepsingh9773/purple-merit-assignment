@@ -15,7 +15,7 @@ export default function OtpPage() {
   const [code, setCode] = useState('')
   const [seconds, setSeconds] = useState(RESEND_SECONDS)
   const inputRef = useRef(null)
-  const { submit, busy, error, setError } = useSubmit(async () => {
+  const { submit, busy, error, setError, fieldRef } = useSubmit(async () => {
     try {
       await verifyOtp(code)
     } catch (err) {
@@ -45,7 +45,7 @@ export default function OtpPage() {
       description={`We sent a 6-digit code to ${formatPhone(pending.phone)}.`}
     >
       <form noValidate onSubmit={submit} className="flex flex-col gap-6">
-        <div className="flex flex-col gap-3">
+        <div ref={fieldRef} className="flex flex-col gap-3">
           <InputOTP
             ref={inputRef}
             autoFocus
@@ -89,7 +89,8 @@ export default function OtpPage() {
           type="submit"
           size="xl"
           className="font-semibold"
-          disabled={code.length < CODE_LENGTH || busy}
+          disabled={code.length < CODE_LENGTH}
+          loading={busy}
         >
           Verify
         </Button>
