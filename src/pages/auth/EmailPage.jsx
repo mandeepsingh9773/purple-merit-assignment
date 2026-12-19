@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
+import { useNavigateWhileMounted } from '@/hooks/useNavigateWhileMounted'
 import { useSubmit } from '@/hooks/useSubmit'
 import { isValidEmail } from '@/lib/validation'
 import { Button } from '@/components/ui/button'
@@ -19,7 +19,7 @@ const PROVIDERS = [
 
 export default function EmailPage() {
   const { pending, submitEmail, logInWithProvider } = useAuth()
-  const navigate = useNavigate()
+  const navigate = useNavigateWhileMounted()
   const [email, setEmail] = useState(pending.email)
   const { submit, busy, error, setError } = useSubmit(async () => {
     if (!isValidEmail(email.trim())) throw new Error('Enter a valid email address.')

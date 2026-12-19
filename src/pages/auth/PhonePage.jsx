@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/context/AuthContext'
+import { useNavigateWhileMounted } from '@/hooks/useNavigateWhileMounted'
 import { useSubmit } from '@/hooks/useSubmit'
 import { formatPhone, isValidPhone } from '@/lib/validation'
 import { Button } from '@/components/ui/button'
@@ -12,7 +12,7 @@ import envelope from '@/assets/icons/envelope.svg'
 
 export default function PhonePage() {
   const { pending, submitPhone } = useAuth()
-  const navigate = useNavigate()
+  const navigate = useNavigateWhileMounted()
   const [phone, setPhone] = useState(formatPhone(pending.phone))
   const { submit, busy, error, setError } = useSubmit(async () => {
     if (!isValidPhone(phone)) throw new Error('Enter a valid mobile number.')

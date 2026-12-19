@@ -58,11 +58,11 @@ const router = createBrowserRouter(
       <Route path="/" element={<LandingPage />} />
 
       <Route element={<GuestOnly />}>
-        <Route element={<ModalLayout backdrop="light" />}>
+        <Route element={<ModalLayout backdrop="light" closeTo="/" />}>
           <Route path="/auth" element={<EmailPage />} />
           <Route path="/auth/phone" element={<PhonePage />} />
         </Route>
-        <Route element={<ModalLayout />}>
+        <Route element={<ModalLayout closeTo="/" />}>
           <Route element={<RequirePending field="email" />}>
             <Route path="/auth/password" element={<PasswordPage />} />
             <Route path="/auth/create-password" element={<CreatePasswordPage />} />

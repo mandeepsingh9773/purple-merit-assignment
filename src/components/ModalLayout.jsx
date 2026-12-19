@@ -1,8 +1,14 @@
-import { Outlet } from 'react-router-dom'
+import { useRef } from 'react'
+import { Outlet, useNavigate } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 import LandingPage from '@/pages/LandingPage'
 
-export default function ModalLayout({ backdrop = 'blurred' }) {
+// With `closeTo`, clicking outside the card leaves the modal for that path.
+export default function ModalLayout({ backdrop = 'blurred', closeTo }) {
+  const navigate = useNavigate()
+  // The press must start outside too, so dragging to select text in a field doesn't close it.
+  const pressedOutside = useRef(false)
+
   return (
     <div className="relative min-h-screen">
       <div aria-hidden inert className="fixed inset-0 overflow-hidden">
@@ -18,7 +24,17 @@ export default function ModalLayout({ backdrop = 'blurred' }) {
           )}
         />
       </div>
-      <main className="relative flex min-h-dvh items-center justify-center px-4 py-6 sm:p-6">
+      <main
+        onPointerDown={(event) => {
+          pressedOutside.current = event.target === event.currentTarget
+        }}
+        onClick={(event) => {
+          if (closeTo && pressedOutside.current && event.target === event.currentTarget) {
+            navigate(closeTo)
+          }
+        }}
+        className="relative flex min-h-dvh items-center justify-center px-4 py-6 sm:p-6"
+      >
         <Outlet />
       </main>
     </div>
